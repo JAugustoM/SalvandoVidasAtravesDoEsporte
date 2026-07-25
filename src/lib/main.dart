@@ -9,7 +9,7 @@ import 'main_imports.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await Supabase.initialize(url: supabaseURL, anonKey: anonKey);
+  await Supabase.initialize(url: supabaseURL, publishableKey: anonKey);
 
   runApp(const ProviderScope(child: AppRoot()));
 }
