@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS public.responsaveis (
     CONSTRAINT contato_valido
     CHECK (contato ~ '^[0-9]{10,11}$'),
   email TEXT NOT NULL
-    CONSTRAINT email_valido 
+    CONSTRAINT email_valido
     CHECK (email ~ '^[\w\-\.]+@([\w-]+\.)+[\w-]{2,}$'),
   ativo BOOLEAN NOT NULL DEFAULT TRUE
 );

@@ -4,3 +4,15 @@ __pycache__/
 venv
 .venv
 postgres-language-server.jsonc
+backup.sql
+
+# Devenv
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+
+# direnv
+.direnv
+
+# pre-commit
+.pre-commit-config.yaml

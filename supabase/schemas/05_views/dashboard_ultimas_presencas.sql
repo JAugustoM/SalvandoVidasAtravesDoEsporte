@@ -1,4 +1,4 @@
-CREATE OR REPLACE VIEW dashboard_ultimas_presencas 
+CREATE OR REPLACE VIEW public.dashboard_ultimas_presencas
 WITH (security_invoker = true)
 AS
 SELECT 

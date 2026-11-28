@@ -2,7 +2,7 @@ name: Flutter Multi-Platform Build & Release
 
 on:
   push:
-    branches: [developer]
+    branches: [production]
     tags: ["v*"]
 
 env:

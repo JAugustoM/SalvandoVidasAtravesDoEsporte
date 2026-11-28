@@ -2,7 +2,7 @@
 # https://supabase.com/docs/guides/local-development/cli/config
 # A string used to distinguish different Supabase projects on the same host. Defaults to the
 # working directory name when running `supabase init`.
-project_id = "SalvandoVidasAtravesDoEsporte"
+project_id = "msvtduxwccwqluuaqhzr"
 
 [api]
 enabled = true
@@ -62,6 +62,7 @@ enabled = true
 # Specifies an ordered list of schema files that describe your database.
 # Supports glob patterns relative to supabase directory: "./schemas/*.sql"
 schema_paths = [
+  "./schemas/00_setup/*.sql",
   "./schemas/01_enums/*.sql",
   "./schemas/02_tables/users.sql",
   "./schemas/02_tables/turmas.sql",
@@ -72,7 +73,8 @@ schema_paths = [
   "./schemas/02_tables/kimonos.sql",
   "./schemas/03_triggers/*.sql",
   "./schemas/04_functions/*.sql",
-  "./schemas/05_views/*.sql"
+  "./schemas/05_views/*.sql",
+  "./schemas/06_event_triggers/*.sql",
 ]
 
 [db.seed]

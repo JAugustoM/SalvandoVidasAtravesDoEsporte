@@ -37,11 +37,15 @@ Future<T> runSupabaseCall<T>(
     throw AppApiException('Credenciais incorretas.', e);
   } on PostgrestException catch (e) {
     switch (e.code) {
+      // RAISE EXCEPTION quando tenta inserir valor repetido em coluna com UNIQUE
       case "23505":
         throw AppApiException(
-          'Algum campo com valor único já tem o valor registrado (CPF ou email)',
+          'Algum campo com valor único já tem o valor registrado',
           e,
         );
+      // RAISE EXCEPTION em funções/triggers do banco (ex.: "Estoque insuficiente...")
+      case "P0001":
+        throw AppApiException(e.message, e);
       default:
         throw AppApiException(
           'Algum erro inesperado ocorreu ao tentar se comunicar com o banco de dados',

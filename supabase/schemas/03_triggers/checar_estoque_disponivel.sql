@@ -1,5 +1,7 @@
-CREATE OR REPLACE FUNCTION checar_estoque_disponivel()
-RETURNS TRIGGER AS $$
+CREATE OR REPLACE FUNCTION public.checar_estoque_disponivel()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $function$
 DECLARE
     v_estoque_atual INT;
     v_qtd_desejada INT;
@@ -23,12 +25,13 @@ BEGIN
 
     RETURN NEW;
 END;
-$$ LANGUAGE plpgsql;
+$function$;
 
+-- Impede empréstimos/perdas acima do estoque disponível.
 CREATE TRIGGER trigger_checar_estoque_emprestimo
 BEFORE INSERT ON public.emprestimos
-FOR EACH ROW EXECUTE FUNCTION checar_estoque_disponivel();
+FOR EACH ROW EXECUTE FUNCTION public.checar_estoque_disponivel();
 
 CREATE TRIGGER trigger_checar_estoque_perda
 BEFORE INSERT ON public.perdas
-FOR EACH ROW EXECUTE FUNCTION checar_estoque_disponivel();
+FOR EACH ROW EXECUTE FUNCTION public.checar_estoque_disponivel();

@@ -1,20 +1,29 @@
 CREATE OR REPLACE FUNCTION public.admin_update_user(
     p_id uuid,
-    p_email text DEFAULT NULL,
-    p_senha text DEFAULT NULL,
-    p_nome text DEFAULT NULL,
-    p_telefone text DEFAULT NULL,
-    p_cpf text DEFAULT NULL,
-    p_funcao text DEFAULT NULL,
-    p_faixa faixa DEFAULT NULL
+    p_email text DEFAULT NULL::text,
+    p_senha text DEFAULT NULL::text,
+    p_nome text DEFAULT NULL::text,
+    p_telefone text DEFAULT NULL::text,
+    p_cpf text DEFAULT NULL::text,
+    p_funcao text DEFAULT NULL::text,
+    p_faixa public.faixa DEFAULT NULL::public.faixa,
+    p_ativo boolean DEFAULT NULL::boolean
 ) RETURNS void
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = public
-AS $$
+AS $function$
 BEGIN
     IF auth.uid() IS NULL THEN
         RAISE EXCEPTION 'Acesso negado: Usuário não autenticado.';
+    END IF;
+
+    IF NOT public.is_admin() AND auth.uid() <> p_id THEN
+        RAISE EXCEPTION 'Acesso negado: Apenas administradores podem alterar outros usuários.';
+    END IF;
+
+    IF p_ativo IS NOT NULL AND NOT public.is_admin() THEN
+        RAISE EXCEPTION 'Acesso negado: Apenas administradores podem alterar o status de ativação.';
     END IF;
 
     IF p_email IS NOT NULL THEN
@@ -48,5 +57,9 @@ BEGIN
     IF p_faixa IS NOT NULL THEN
         UPDATE public.users SET faixa = p_faixa WHERE id = p_id;
     END IF;
+
+    IF p_ativo IS NOT NULL THEN
+        UPDATE public.users SET ativo = p_ativo WHERE id = p_id;
+    END IF;
 END;
-$$;
+$function$;

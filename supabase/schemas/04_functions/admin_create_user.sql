@@ -6,12 +6,12 @@ CREATE OR REPLACE FUNCTION public.admin_create_user(
     telefone text,
     cpf text,
     funcao text,
-    faixa faixa
+    faixa public.faixa
 ) RETURNS uuid
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = public
-AS $$
+AS $function$
 DECLARE
     new_user_id uuid;
 BEGIN
@@ -36,4 +36,4 @@ BEGIN
 
     RETURN new_user_id;
 END;
-$$;
+$function$;
