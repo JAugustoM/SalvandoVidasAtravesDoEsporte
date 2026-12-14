@@ -40,7 +40,7 @@ final class HistoricoEmprestimosStoreProvider
 }
 
 String _$historicoEmprestimosStoreHash() =>
-    r'1809806ab1878b9a86ffa20a876505ee2d36bf23';
+    r'bc8744b47fe269ac0a1024aa26264d75688a548a';
 
 abstract class _$HistoricoEmprestimosStore
     extends $AsyncNotifier<HistoricoEmprestimosState> {

@@ -1,12 +1,12 @@
-name: Flutter Multi-Platform Build & Release
+name: Flutter Multi-Platform Build
 
 on:
   push:
-    branches: [production]
-    tags: ["v*"]
+    branches: ["**"]
+  workflow_call:
 
 env:
-  FLUTTER_VERSION: "3.44.6"
+  FLUTTER_VERSION: "3.47.4"
 
 jobs:
   build-android:
@@ -98,26 +98,3 @@ jobs:
           name: windows.exe
           path: C:\src\build\windows\x64\installer\Release\${{ steps.envs.outputs.APP_NAME_CAMEL_CASE }}-x86_64-${{ steps.envs.outputs.APP_VERSION }}-Installer.exe
 
-  create-release:
-    name: Create GitHub Release
-    needs: [build-android, build-windows]
-    runs-on: ubuntu-latest
-    if: github.ref_type == 'tag'
-
-    permissions:
-      contents: write
-
-    steps:
-      - name: Download all workflow artifacts
-        uses: actions/download-artifact@v4
-        with:
-          path: release-artifacts
-          merge-multiple: true
-
-      - name: Create Release and Upload Assets
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            release-artifacts/*.apk
-            release-artifacts/*.exe
-          generate_release_notes: true

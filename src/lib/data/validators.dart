@@ -10,6 +10,8 @@ bool eTelefone(String telefone) {
 }
 
 bool eCPF(String cpf) {
+  if (cpf.isEmpty) return true;
+
   final clean = cpf.replaceAll(RegExp(r'[^0-9]'), '');
   if (clean.length != 11) return false;
 

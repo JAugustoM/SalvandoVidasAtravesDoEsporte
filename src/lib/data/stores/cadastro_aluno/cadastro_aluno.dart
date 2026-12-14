@@ -127,7 +127,6 @@ class CadastroAlunoState with CadastroAlunoStateMappable {
   bool get estaValido =>
       !temErros &&
       nome.isNotEmpty &&
-      cpf.isNotEmpty &&
       contato.isNotEmpty &&
       contatoEmergencia.isNotEmpty &&
       email.isNotEmpty;
@@ -151,7 +150,7 @@ class CadastroAlunoState with CadastroAlunoStateMappable {
     nome: nome,
     apelido: apelido,
     usarApelido: usarApelido,
-    cpf: cpf,
+    cpf: cpf.isEmpty ? null : cpf,
     contato: contato,
     contatoEmergencia: contatoEmergencia,
     email: email,

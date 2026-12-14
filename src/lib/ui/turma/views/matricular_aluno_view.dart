@@ -135,7 +135,9 @@ class _MatricularAlunoViewState extends ConsumerState<MatricularAlunoView> {
                       }
 
                       return (aluno.nome.toLowerCase().contains(_searchQuery) ||
-                          aluno.cpf.contains(_searchQuery));
+                          (aluno.cpf != null
+                              ? aluno.cpf!.contains(_searchQuery)
+                              : false));
                     }).toList();
 
                     if (alunosFiltrados.isEmpty) {

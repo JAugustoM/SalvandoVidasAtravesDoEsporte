@@ -73,7 +73,7 @@ class Aluno with AlunoMappable {
   final String nome;
   final String? apelido;
   final bool usarApelido;
-  final String cpf;
+  final String? cpf;
   final String? contato;
   final String? contatoEmergencia;
   final String email;
@@ -108,7 +108,6 @@ class Aluno with AlunoMappable {
 
   Aluno({
     required this.nome,
-    required this.cpf,
     required this.nascimento,
     required this.email,
     required this.faixa,
@@ -117,6 +116,7 @@ class Aluno with AlunoMappable {
     required this.dataEntrada,
     required this.ativo,
     required this.federado,
+    this.cpf,
     this.pMedica1 = false,
     this.pMedica2 = false,
     this.pMedica3 = false,

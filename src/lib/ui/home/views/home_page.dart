@@ -39,7 +39,7 @@ class HomePage extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 _buildInfoRow('Nome:', aluno.nome, isDark),
-                _buildInfoRow('CPF:', aluno.cpf, isDark),
+                _buildInfoRow('CPF:', aluno.cpf ?? 'Não registrado', isDark),
                 _buildInfoRow('Telefone:', aluno.contato ?? 'N/A', isDark),
                 _buildInfoRow(
                   'Emergência:',

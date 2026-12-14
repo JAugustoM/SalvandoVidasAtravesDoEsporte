@@ -8,6 +8,7 @@
 
 {
   packages = with pkgs; [
+    dart
     flutter
     supabase-cli
   ];

@@ -444,55 +444,55 @@ class _StatCardConsultar extends StatelessWidget {
 // ─────────────────────────────────────────────────────────────────────────────
 // Card de estatística simples (só título + número)
 // ─────────────────────────────────────────────────────────────────────────────
-class _StatCardSimples extends StatelessWidget {
-  final String title;
-  final String value;
+// class _StatCardSimples extends StatelessWidget {
+//   final String title;
+//   final String value;
 
-  const _StatCardSimples({required this.title, required this.value});
+//   const _StatCardSimples({required this.title, required this.value});
 
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bg = isDark ? AppColors.darkSurface : Colors.white;
-    final textColor = isDark ? Colors.white : AppColors.deepNavy;
+//   @override
+//   Widget build(BuildContext context) {
+//     final isDark = Theme.of(context).brightness == Brightness.dark;
+//     final bg = isDark ? AppColors.darkSurface : Colors.white;
+//     final textColor = isDark ? Colors.white : AppColors.deepNavy;
 
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: AppColors.cyanPrimary.withValues(alpha: 0.4),
-          width: 1.5,
-        ),
-        boxShadow: AppColors.cardShadow(isDark),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w500,
-              color: textColor,
-              height: 1.3,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            value,
-            style: TextStyle(
-              fontSize: 32,
-              fontWeight: FontWeight.w800,
-              color: textColor,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+//     return Container(
+//       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
+//       decoration: BoxDecoration(
+//         color: bg,
+//         borderRadius: BorderRadius.circular(14),
+//         border: Border.all(
+//           color: AppColors.cyanPrimary.withValues(alpha: 0.4),
+//           width: 1.5,
+//         ),
+//         boxShadow: AppColors.cardShadow(isDark),
+//       ),
+//       child: Column(
+//         crossAxisAlignment: CrossAxisAlignment.start,
+//         children: [
+//           Text(
+//             title,
+//             style: TextStyle(
+//               fontSize: 13,
+//               fontWeight: FontWeight.w500,
+//               color: textColor,
+//               height: 1.3,
+//             ),
+//           ),
+//           const SizedBox(height: 6),
+//           Text(
+//             value,
+//             style: TextStyle(
+//               fontSize: 32,
+//               fontWeight: FontWeight.w800,
+//               color: textColor,
+//             ),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Botões de ação inferiores

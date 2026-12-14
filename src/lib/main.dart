@@ -9,7 +9,11 @@ import 'main_imports.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await Supabase.initialize(url: supabaseURL, publishableKey: anonKey);
+  if (kReleaseMode) {
+    await Supabase.initialize(url: supabaseURLPro, publishableKey: anonKeyPro);
+  } else {
+    await Supabase.initialize(url: supabaseURLDev, publishableKey: anonKeyDev);
+  }
 
   runApp(const ProviderScope(child: AppRoot()));
 }

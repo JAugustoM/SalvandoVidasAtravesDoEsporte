@@ -60,7 +60,8 @@ class _CadastrosPageState extends ConsumerState<CadastrosPage> {
     final formValido = _formKeys[_etapaAtual].currentState?.validate() ?? false;
 
     if (_etapaAtual == 0) {
-      if (!formValido || !cadastro.estaValido) {
+      print(cadastro.estaValido);
+      if (!cadastro.estaValido) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(

@@ -185,7 +185,7 @@ class _AlunoExpandableCardState extends ConsumerState<AlunoExpandableCard> {
                   _buildInfoRow('Nome completo: ', widget.aluno.nome),
                   _buildInfoRow('Apelido: ', widget.aluno.apelido!),
                 ],
-                _buildInfoRow('CPF: ', formatCPF.maskText(widget.aluno.cpf)),
+                _buildInfoRow('CPF: ', widget.aluno.cpf != null ? formatCPF.maskText(widget.aluno.cpf!) : 'Não informado'),
                 _buildInfoRow(
                   'Telefone: ',
                   widget.aluno.contato != null

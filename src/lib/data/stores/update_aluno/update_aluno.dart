@@ -121,7 +121,6 @@ class UpdateAlunoState with UpdateAlunoStateMappable {
   bool get estaValido =>
       !temErros &&
       nome.isNotEmpty &&
-      cpf.isNotEmpty &&
       contato.isNotEmpty &&
       contatoEmergencia.isNotEmpty &&
       email.isNotEmpty;
@@ -146,7 +145,7 @@ class UpdateAlunoState with UpdateAlunoStateMappable {
     nome: nome,
     apelido: apelido,
     usarApelido: usarApelido,
-    cpf: cpf,
+    cpf: cpf.isEmpty ? null : cpf,
     contato: contato,
     contatoEmergencia: contatoEmergencia,
     email: email,
@@ -201,7 +200,7 @@ class UpdateAluno extends _$UpdateAluno {
       nome: aluno.nome,
       apelido: aluno.apelido,
       usarApelido: aluno.usarApelido,
-      cpf: aluno.cpf,
+      cpf: aluno.cpf ?? '',
       contato: aluno.contato ?? '',
       contatoEmergencia: aluno.contatoEmergencia ?? '',
       email: aluno.email,

@@ -170,8 +170,6 @@ class AlunoMapper extends ClassMapperBase<Aluno> {
 
   static String _$nome(Aluno v) => v.nome;
   static const Field<Aluno, String> _f$nome = Field('nome', _$nome);
-  static String _$cpf(Aluno v) => v.cpf;
-  static const Field<Aluno, String> _f$cpf = Field('cpf', _$cpf);
   static DateTime _$nascimento(Aluno v) => v.nascimento;
   static const Field<Aluno, DateTime> _f$nascimento = Field(
     'nascimento',
@@ -199,6 +197,8 @@ class AlunoMapper extends ClassMapperBase<Aluno> {
   static const Field<Aluno, bool> _f$ativo = Field('ativo', _$ativo);
   static bool _$federado(Aluno v) => v.federado;
   static const Field<Aluno, bool> _f$federado = Field('federado', _$federado);
+  static String? _$cpf(Aluno v) => v.cpf;
+  static const Field<Aluno, String> _f$cpf = Field('cpf', _$cpf, opt: true);
   static bool _$pMedica1(Aluno v) => v.pMedica1;
   static const Field<Aluno, bool> _f$pMedica1 = Field(
     'pMedica1',
@@ -307,7 +307,6 @@ class AlunoMapper extends ClassMapperBase<Aluno> {
   @override
   final MappableFields<Aluno> fields = const {
     #nome: _f$nome,
-    #cpf: _f$cpf,
     #nascimento: _f$nascimento,
     #email: _f$email,
     #faixa: _f$faixa,
@@ -316,6 +315,7 @@ class AlunoMapper extends ClassMapperBase<Aluno> {
     #dataEntrada: _f$dataEntrada,
     #ativo: _f$ativo,
     #federado: _f$federado,
+    #cpf: _f$cpf,
     #pMedica1: _f$pMedica1,
     #pMedica2: _f$pMedica2,
     #pMedica3: _f$pMedica3,
@@ -336,7 +336,6 @@ class AlunoMapper extends ClassMapperBase<Aluno> {
   static Aluno _instantiate(DecodingData data) {
     return Aluno(
       nome: data.dec(_f$nome),
-      cpf: data.dec(_f$cpf),
       nascimento: data.dec(_f$nascimento),
       email: data.dec(_f$email),
       faixa: data.dec(_f$faixa),
@@ -345,6 +344,7 @@ class AlunoMapper extends ClassMapperBase<Aluno> {
       dataEntrada: data.dec(_f$dataEntrada),
       ativo: data.dec(_f$ativo),
       federado: data.dec(_f$federado),
+      cpf: data.dec(_f$cpf),
       pMedica1: data.dec(_f$pMedica1),
       pMedica2: data.dec(_f$pMedica2),
       pMedica3: data.dec(_f$pMedica3),
@@ -411,7 +411,6 @@ abstract class AlunoCopyWith<$R, $In extends Aluno, $Out>
     implements ClassCopyWith<$R, $In, $Out> {
   $R call({
     String? nome,
-    String? cpf,
     DateTime? nascimento,
     String? email,
     Faixa? faixa,
@@ -420,6 +419,7 @@ abstract class AlunoCopyWith<$R, $In extends Aluno, $Out>
     DateTime? dataEntrada,
     bool? ativo,
     bool? federado,
+    String? cpf,
     bool? pMedica1,
     bool? pMedica2,
     bool? pMedica3,
@@ -448,7 +448,6 @@ class _AlunoCopyWithImpl<$R, $Out> extends ClassCopyWithBase<$R, Aluno, $Out>
   @override
   $R call({
     String? nome,
-    String? cpf,
     DateTime? nascimento,
     String? email,
     Faixa? faixa,
@@ -457,6 +456,7 @@ class _AlunoCopyWithImpl<$R, $Out> extends ClassCopyWithBase<$R, Aluno, $Out>
     DateTime? dataEntrada,
     bool? ativo,
     bool? federado,
+    Object? cpf = $none,
     bool? pMedica1,
     bool? pMedica2,
     bool? pMedica3,
@@ -475,7 +475,6 @@ class _AlunoCopyWithImpl<$R, $Out> extends ClassCopyWithBase<$R, Aluno, $Out>
   }) => $apply(
     FieldCopyWithData({
       if (nome != null) #nome: nome,
-      if (cpf != null) #cpf: cpf,
       if (nascimento != null) #nascimento: nascimento,
       if (email != null) #email: email,
       if (faixa != null) #faixa: faixa,
@@ -484,6 +483,7 @@ class _AlunoCopyWithImpl<$R, $Out> extends ClassCopyWithBase<$R, Aluno, $Out>
       if (dataEntrada != null) #dataEntrada: dataEntrada,
       if (ativo != null) #ativo: ativo,
       if (federado != null) #federado: federado,
+      if (cpf != $none) #cpf: cpf,
       if (pMedica1 != null) #pMedica1: pMedica1,
       if (pMedica2 != null) #pMedica2: pMedica2,
       if (pMedica3 != null) #pMedica3: pMedica3,
@@ -504,7 +504,6 @@ class _AlunoCopyWithImpl<$R, $Out> extends ClassCopyWithBase<$R, Aluno, $Out>
   @override
   Aluno $make(CopyWithData data) => Aluno(
     nome: data.get(#nome, or: $value.nome),
-    cpf: data.get(#cpf, or: $value.cpf),
     nascimento: data.get(#nascimento, or: $value.nascimento),
     email: data.get(#email, or: $value.email),
     faixa: data.get(#faixa, or: $value.faixa),
@@ -513,6 +512,7 @@ class _AlunoCopyWithImpl<$R, $Out> extends ClassCopyWithBase<$R, Aluno, $Out>
     dataEntrada: data.get(#dataEntrada, or: $value.dataEntrada),
     ativo: data.get(#ativo, or: $value.ativo),
     federado: data.get(#federado, or: $value.federado),
+    cpf: data.get(#cpf, or: $value.cpf),
     pMedica1: data.get(#pMedica1, or: $value.pMedica1),
     pMedica2: data.get(#pMedica2, or: $value.pMedica2),
     pMedica3: data.get(#pMedica3, or: $value.pMedica3),
